@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>YoungJu Lee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #F5EFE5;
+      --black: #0a0a0a;
+      --gray: #4b4b4b;
+      --light-gray: #9a9a9a;
+      --border: rgba(0,0,0,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: rgba(245, 239, 229, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--gray);
+      text-decoration: none;
+    }
+
+    /* ── HERO ── */
+    .hero-scroll-container {
+      position: relative;
+      height: 500vh;
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh; /* svh: safe viewport height, 모바일 주소창 제외 */
+      min-height: 500px;
+      z-index: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      background: var(--bg);
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;         /* 모바일: 항상 화면을 꽉 채움 */
+      object-position: center top;
+      filter: brightness(0.78);
+      transform-origin: center top;
+      transform: scale(2.0);
+      will-change: transform;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.7) 0%, transparent 55%);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      padding: 0 24px 52px;
+      color: #fff;
+      will-change: opacity;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 9vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-text .subtitle {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 64px 24px;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light-gray);
+      margin-bottom: 36px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      border-top: 1px solid var(--border);
+    }
+
+    .about-heading {
+      font-size: clamp(1.8rem, 7vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    .about-body p {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--gray);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .about-body p:last-of-type { margin-bottom: 0; }
+
+    /* ── CONTACT ROW ── */
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-item span:first-child {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--light-gray);
+    }
+
+    .contact-item a,
+    .contact-item span:last-child {
+      font-size: 0.92rem;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .contact-item a { text-decoration: underline; }
+
+    /* ── EDUCATION ── */
+    #education {
+      border-top: 1px solid var(--border);
+    }
+
+    .edu-heading {
+      font-size: clamp(1.8rem, 7vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+    }
+
+    .edu-entry {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-entry:first-child { padding-top: 0; }
+    .edu-entry:last-child  { border-bottom: none; }
+
+    .edu-school {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .edu-major {
+      font-size: 0.88rem;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    .edu-year {
+      font-size: 0.8rem;
+      color: var(--light-gray);
+      margin-top: 6px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    footer .f-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    footer .f-copy {
+      font-size: 0.75rem;
+      color: var(--light-gray);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-name">YoungJu Lee</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="mailto:blessto112@gmail.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero-scroll-container">
+    <div class="hero-sticky">
+      <img class="hero-img" id="heroImg" src="images for claude/main image.jpg" alt="YoungJu Lee" />
+      <div class="hero-overlay"></div>
+      <div class="hero-text" id="heroText">
+        <h1>YoungJu Lee</h1>
+        <div class="subtitle">Intern · HCI Researcher</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">About</div>
+    <h2 class="about-heading">Hello,<br/>I'm YoungJu.</h2>
+    <div class="about-body">
+      <p>I'm an aspiring HCI researcher with a unique blend of 6 years of experience in public education and a current internship at Seoul National University.</p>
+      <p>I find immense joy in defining new challenges in the world and solving them through the lens of technology. My journey is driven by a commitment to creating things that are both beautiful and functional, constantly striving to expand my perspectives and push the boundaries of thought.</p>
+      <p>I am always open to new opportunities and believe in the power of collaboration. Let's connect and create something impactful together!</p>
+      <div class="contact-row">
+        <div class="contact-item">
+          <span>Email</span>
+          <a href="mailto:blessto112@gmail.com">blessto112@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span>Phone</span>
+          <span>010-6687-8857</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-label">Education</div>
+    <h2 class="edu-heading">Academic<br/>Background</h2>
+    <div class="edu-entry">
+      <div class="edu-school">Seoul National University of Education</div>
+      <div class="edu-major">Education</div>
+      <div class="edu-year">2014 – 2018</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-name">YoungJu Lee</div>
+    <div class="f-copy">© 2025 YoungJu Lee. All rights reserved.</div>
+  </footer>
+
+  <script>
+    const heroImg   = document.getElementById('heroImg');
+    const heroText  = document.getElementById('heroText');
+    const container = document.querySelector('.hero-scroll-container');
+
+    const START_SCALE = 2.0;
+    const END_SCALE   = 1.0; // cover는 항상 화면을 채우므로 1.0까지 축소 가능
+
+    function onScroll() {
+      const scrollY   = window.scrollY;
+      const maxScroll = container.offsetHeight - window.innerHeight;
+      const progress  = Math.min(scrollY / maxScroll, 1);
+
+      // Scale: 2.0 → 1.0
+      const scale = START_SCALE - progress * (START_SCALE - END_SCALE);
+      heroImg.style.transform = `scale(${scale})`;
+
+      // Brightness: 0.78 → 1.0
+      const brightness = 0.78 + progress * 0.22;
+      heroImg.style.filter = `brightness(${brightness})`;
+
+      // 텍스트: 마지막 30% 구간에서 사라짐
+      const fadeStart   = 0.7;
+      const textOpacity = progress < fadeStart
+        ? 1
+        : Math.max(1 - (progress - fadeStart) / (1 - fadeStart), 0);
+      heroText.style.opacity = textOpacity;
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  </script>
+
+</body>
+</html>
